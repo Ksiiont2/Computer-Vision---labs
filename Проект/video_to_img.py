@@ -1,6 +1,9 @@
 import cv2
 import os
 
+file_path = input("Введите путь к файлу (например: pict/e5/vvideo.mp4): ")
+file_save = input("Введитн петь к месту сохранения(например: pict/e5): ")
+
 def extract_frames(video_path, output_dir, frame_step=10, blur_threshold=100.0):
     if not os.path.exists(output_dir):
         os.makedirs(output_dir)
@@ -35,4 +38,4 @@ def extract_frames(video_path, output_dir, frame_step=10, blur_threshold=100.0):
     print(f"\nГотово! Сохранено {saved_count} кадров в '{output_dir}'.")
 
 
-extract_frames("pict/e5/vvideo.mp4", "pict/e5", frame_step=10)
+extract_frames(file_path, file_save, frame_step=10)
